@@ -85,7 +85,7 @@ export const Hero = ({ onSelectCategory }) => {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-gold/40 bg-forest-dark aspect-[4/4] max-w-md mx-auto group">
               <img
-                src="/images/vestido-gala.jpg"
+                src="./images/vestido-gala.jpg"
                 alt="Vestido rojo navideño elegante para fiestas"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 onError={(e) => {

@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import {
   EXCHANGE_RATE,
-  FREE_SHIPPING_THRESHOLD_PEN,
   PRODUCTS,
-  SHIPPING_COST_PEN,
 } from './data/content';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Catalog } from './components/Catalog';
 import { SpecialOffer } from './components/SpecialOffer';
 import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
 import { AuthModal } from './components/AuthModal';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
@@ -47,7 +46,9 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [lastOrder, setLastOrder] = useState(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -285,6 +286,12 @@ function App() {
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
+    setIsCartOpen(false);
+    setIsCheckoutOpen(true);
+  };
+
+  const handleConfirmOrder = (checkoutData) => {
+    if (cart.length === 0) return;
 
     const orderItems = cart.map((item) => {
       const prod = products.find((p) => p.id === item.productId);
@@ -296,25 +303,24 @@ function App() {
       };
     });
 
-    const subtotalPEN = orderItems.reduce(
-      (sum, item) => sum + item.pricePEN * item.quantity,
-      0
-    );
-    const shippingPEN =
-      subtotalPEN >= FREE_SHIPPING_THRESHOLD_PEN ? 0 : SHIPPING_COST_PEN;
-
     const newOrder = {
       id: Math.floor(1000 + Math.random() * 9000),
       date: new Date().toLocaleDateString('es-PE'),
-      customerName: currentUser ? currentUser.name : 'Cliente Invitado',
-      customerEmail: currentUser ? currentUser.email : 'invitado@tienda.com',
+      customerName: checkoutData.customerName,
+      customerEmail: checkoutData.email,
+      customerPhone: checkoutData.phone,
+      address: checkoutData.address,
+      shippingMethod: checkoutData.shippingMethod,
+      paymentMethod: checkoutData.paymentMethod,
+      shippingResponsibility: 'Reembolso si tu paquete se pierde',
       items: orderItems,
-      totalPEN: subtotalPEN + shippingPEN,
+      totalPEN: checkoutData.totalPEN,
       status: 'Pendiente',
     };
 
     setOrders((prev) => [newOrder, ...prev]);
-    setIsCartOpen(false);
+    setLastOrder(newOrder);
+    setIsCheckoutOpen(false);
     setCart([]);
     setIsOrderModalOpen(true);
   };
@@ -367,6 +373,18 @@ function App() {
         formatPrice={formatPrice}
       />
 
+      {isCheckoutOpen && (
+        <CheckoutModal
+          isOpen={isCheckoutOpen}
+          onClose={() => setIsCheckoutOpen(false)}
+          cart={cart}
+          products={products}
+          currentUser={currentUser}
+          formatPrice={formatPrice}
+          onConfirmOrder={handleConfirmOrder}
+        />
+      )}
+
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
@@ -388,16 +406,44 @@ function App() {
       {/* Modal de Confirmación de Pedido */}
       {isOrderModalOpen && (
         <div className="fixed inset-0 bg-stone-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-cream rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border-2 border-gold relative">
+          <div className="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-gold relative">
             <div className="w-16 h-16 rounded-full bg-forest text-gold flex items-center justify-center mx-auto mb-4 shadow-md">
               <Icon name="check" className="w-8 h-8" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-forest mb-2">
               ¡Pedido Confirmado!
             </h3>
-            <p className="text-stone-600 text-sm mb-6 leading-relaxed">
+            <p className="text-stone-600 text-sm mb-4 leading-relaxed">
               Gracias por comprar en <strong>Navidad con Estilo</strong>. Estamos preparando tus prendas navideñas con mucho cariño.
             </p>
+            {lastOrder && (
+              <div className="bg-white rounded-2xl border border-stone-200 p-4 text-left text-xs space-y-1.5 mb-5">
+                <p>
+                  <span className="font-bold text-forest">Pedido:</span> #{lastOrder.id}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Cliente:</span> {lastOrder.customerName}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Correo:</span> {lastOrder.customerEmail}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Celular:</span> {lastOrder.customerPhone}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Dirección:</span> {lastOrder.address}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Método de envío:</span> {lastOrder.shippingMethod}
+                </p>
+                <p>
+                  <span className="font-bold text-forest">Forma de pago:</span> {lastOrder.paymentMethod}
+                </p>
+                <p className="pt-1.5 border-t border-stone-100 text-forest font-semibold">
+                  ✓ {lastOrder.shippingResponsibility}
+                </p>
+              </div>
+            )}
             <button
               onClick={() => setIsOrderModalOpen(false)}
               className="w-full py-3.5 rounded-2xl bg-crimson hover:bg-crimson-dark text-white font-bold transition-colors"

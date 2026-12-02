@@ -327,6 +327,20 @@ export const AdminPanel = ({
                       <p className="text-xs text-stone-700 font-semibold">
                         Cliente: {order.customerName} ({order.customerEmail})
                       </p>
+                      {(order.customerPhone || order.address) && (
+                        <p className="text-xs text-stone-600 mt-0.5">
+                          {order.customerPhone ? `Cel: ${order.customerPhone}` : ''}
+                          {order.customerPhone && order.address ? ' • ' : ''}
+                          {order.address ? `Dir: ${order.address}` : ''}
+                        </p>
+                      )}
+                      {(order.shippingMethod || order.paymentMethod) && (
+                        <p className="text-[11px] text-forest font-medium mt-0.5">
+                          {order.shippingMethod ? `Envío: ${order.shippingMethod}` : ''}
+                          {order.shippingMethod && order.paymentMethod ? ' • ' : ''}
+                          {order.paymentMethod ? `Pago: ${order.paymentMethod}` : ''}
+                        </p>
+                      )}
                       <p className="text-xs text-stone-500 mt-1">
                         {order.items
                           .map((i) => `${i.quantity}x ${i.name} (${i.size})`)

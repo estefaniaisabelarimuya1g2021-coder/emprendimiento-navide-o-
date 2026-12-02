@@ -198,7 +198,7 @@ export const CartDrawer = ({
             className="w-full py-4 rounded-2xl bg-crimson hover:bg-crimson-dark disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2"
           >
             <Icon name="lock" className="w-4 h-4" />
-            <span>Finalizar Compra</span>
+            <span>Comprar</span>
           </button>
         </div>
       </aside>

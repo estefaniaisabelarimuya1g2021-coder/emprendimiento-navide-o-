@@ -23,7 +23,7 @@ export const PRODUCTS = [
     badge: '-23%',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Algodón suave con bordes de encaje festivo en rojo, verde y amarillo para atraer amor, salud y prosperidad.',
-    image: '/images/calzones-pack.jpg',
+    image: './images/calzones-pack.jpg',
   },
   {
     id: 2,
@@ -34,7 +34,7 @@ export const PRODUCTS = [
     badge: 'Más Vendido',
     sizes: ['S', 'M', 'L'],
     description: 'Corte clásico ultra cómodo en rojo carmesí con pretina blanca elástica para un ajuste perfecto.',
-    image: '/images/calzon-rojo.png',
+    image: './images/calzon-rojo.png',
   },
 
   // Ropa de Dormir
@@ -47,7 +47,7 @@ export const PRODUCTS = [
     badge: '-20%',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Conjunto térmico de franela suave con estampado tartán rojo y verde, perfecto para la mañana de Navidad.',
-    image: '/images/pijama-escocesa.jpg',
+    image: './images/pijama-escocesa.jpg',
   },
   {
     id: 4,
@@ -58,7 +58,7 @@ export const PRODUCTS = [
     badge: 'Nuevo',
     sizes: ['S', 'M', 'L'],
     description: 'Tela tipo peluche súper abrigadora con capucha y bolsillos en forma de estrella dorada.',
-    image: '/images/bata-estrella.jpg',
+    image: './images/bata-estrella.jpg',
   },
 
   // Blusas
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     badge: 'Oferta',
     sizes: ['XS', 'S', 'M', 'L'],
     description: 'Elegante blusa de terciopelo elástico con brillo sutil para lucir espectacular en la cena navideña.',
-    image: '/images/blusa-terciopelo.jpg',
+    image: './images/blusa-terciopelo.jpg',
   },
   {
     id: 6,
@@ -82,7 +82,7 @@ export const PRODUCTS = [
     badge: 'Tendencia',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Caída fluida en satén verde esmeralda con cuello lazo elegante y mangas amplias.',
-    image: '/images/blusa-satinada.png',
+    image: './images/blusa-satinada.png',
   },
 
   // Vestidos
@@ -95,7 +95,7 @@ export const PRODUCTS = [
     badge: '-20%',
     sizes: ['XS', 'S', 'M', 'L'],
     description: 'Vestido elegante con escote en V, cintura marcada y abertura frontal ideal para fiestas de gala.',
-    image: '/images/vestido-gala.jpg',
+    image: './images/vestido-gala.jpg',
   },
   {
     id: 8,
@@ -106,7 +106,7 @@ export const PRODUCTS = [
     badge: 'Exclusivo',
     sizes: ['S', 'M', 'L'],
     description: 'Tejido suave de punto fino color rojo navideño con diseño de copo de nieve blanco.',
-    image: '/images/vestido-tejido.jpg',
+    image: './images/vestido-tejido.jpg',
   },
 
   // Pantalones
@@ -119,7 +119,7 @@ export const PRODUCTS = [
     badge: 'Oferta',
     sizes: ['28', '30', '32', '34'],
     description: 'Corte recto estilizado de tiro alto en tono verde oliva/bosque, fácil de combinar con blusas festivas.',
-    image: '/images/pantalon-verde.jpg',
+    image: './images/pantalon-verde.jpg',
   },
   {
     id: 10,
@@ -130,7 +130,7 @@ export const PRODUCTS = [
     badge: 'Cómodo',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Algodón franela súper abrigador con estampado de pinos dorados, estrellas y copos de nieve.',
-    image: '/images/jogger-navideno.jpg',
+    image: './images/jogger-navideno.jpg',
   },
 
   // Medias
@@ -143,7 +143,7 @@ export const PRODUCTS = [
     badge: '-25%',
     sizes: ['Única (35-42)'],
     description: 'Diseños de galleta de jengibre, renos, Papá Noel y muñeco de nieve con interior afelpado.',
-    image: '/images/medias-pack.jpg',
+    image: './images/medias-pack.jpg',
   },
   {
     id: 12,
@@ -154,7 +154,7 @@ export const PRODUCTS = [
     badge: 'Regalo Ideal',
     sizes: ['Única (35-40)'],
     description: 'Ideales para usar con vestidos de invierno, botas o disfrutar frente al árbol de Navidad.',
-    image: '/images/medias-crema.jpg',
+    image: './images/medias-crema.jpg',
   },
 
   // Combo Especial
@@ -167,7 +167,7 @@ export const PRODUCTS = [
     badge: '-30%',
     sizes: ['S', 'M', 'L'],
     description: 'Incluye: 1 Pijama Polar Escocesa + 1 Pack de 3 Calzones Navideños + 1 Pack de 4 Medias Térmicas.',
-    image: '/images/pijama-escocesa.jpg',
+    image: './images/pijama-escocesa.jpg',
     isCombo: true,
   },
 ];
